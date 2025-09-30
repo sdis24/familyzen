@@ -2,17 +2,64 @@
 * text=auto
 
 # Code en LF
-*.py   text eol=lf
-*.js   text eol=lf
-*.ts   text eol=lf
-*.tsx  text eol=lf
-*.jsx  text eol=lf
+*.py  text eol=lf
+*.js  text eol=lf
+*.ts  text eol=lf
+*.tsx text eol=lf
+*.jsx text eol=lf
 *.json text eol=lf
-*.yml  text eol=lf
 *.yaml text eol=lf
+*.yml  text eol=lf
 *.md   text eol=lf
 
 # Scripts Windows en CRLF
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Python / backend
+1_Code_Source_Actif/**/backend/.venv/        -text
+1_Code_Source_Actif/**/backend/__pycache__/  -text
+1_Code_Source_Actif/**/backend/.pytest_cache/-text
+1_Code_Source_Actif/**/backend/.mypy_cache/  -text
+
+# Node / frontend
+1_Code_Source_Actif/**/frontend/node_modules/ -text
+1_Code_Source_Actif/**/frontend/dist/         -text
+1_Code_Source_Actif/**/frontend/.vite/        -text
+
+# Android (builds & caches)
+1_Code_Source_Actif/**/frontend/android/.gradle/       -text
+1_Code_Source_Actif/**/frontend/android/.idea/         -text
+1_Code_Source_Actif/**/frontend/android/local.properties -text
+1_Code_Source_Actif/**/frontend/android/**/build/      -text
+1_Code_Source_Actif/**/frontend/android/**/.cxx/       -text
+*.iml -text
+
+# APK/AAB, archives, rendus
+*.apk -text
+*.aab -text
+1_Code_Source_Actif/**/FamilyZen_Entreprise/** -text
+
+# IDE
+**/.idea/ -text
+**/*.iml  -text
+**/.vscode/ -text
+**/.fleet/ -text
+
+# Secrets
+**/.env/
+**/*.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+
+# Logs
+*.log
+logs/
+
+# Divers
+.DS_Store
+Thumbs.db
+desktop.ini
