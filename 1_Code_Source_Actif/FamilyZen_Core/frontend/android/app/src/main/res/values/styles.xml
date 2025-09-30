@@ -1,0 +1,11 @@
+<resources>
+  <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- options minimales ; tu pourras ajuster ensuite -->
+  </style>
+
+  <style name="AppTheme.NoActionBarLaunch" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- splash minimal -->
+    <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+    <item name="android:windowSplashScreenBackground">#121212</item>
+  </style>
+</resources>

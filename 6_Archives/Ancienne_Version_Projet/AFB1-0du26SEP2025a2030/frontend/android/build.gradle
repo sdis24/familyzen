@@ -1,0 +1,4 @@
+/* Repositories & plugin versions are defined in settings.gradle */
+tasks.register("clean", Delete) {
+    delete(rootProject.buildDir)
+}

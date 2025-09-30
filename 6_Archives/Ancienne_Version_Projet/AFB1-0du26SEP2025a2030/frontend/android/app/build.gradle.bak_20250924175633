@@ -1,0 +1,53 @@
+android {
+  // Par simplicité on aligne namespace = applicationId
+  namespace "com.sdis24.familyzen"
+  compileSdkVersion 35
+
+  defaultConfig {
+    // ⚠ Doit ABSOLUMENT être identique à la fiche Play
+    applicationId "com.sdis24.familyzen"
+    minSdkVersion 24
+    targetSdkVersion 35
+
+    // ↑ À incrémenter à chaque upload (entier) — laisse la valeur actuelle si tu viens de publier
+    versionCode 10100
+    versionName "1.10.0"
+  }
+
+  signingConfigs {
+    release {
+      // Chemin relatif depuis android/app/
+      storeFile file("./.keystore/upload.keystore")
+      // 2 façons de fournir les mots de passe :
+      // 1) Variables d'environnement FZ_STORE_PWD / FZ_KEY_PWD
+      // 2) OU propriétés Gradle (gradle.properties) du même nom
+      storePassword System.getenv("FZ_STORE_PWD") ?: (project.findProperty("FZ_STORE_PWD") ?: "")
+      keyAlias "upload"   // ← change si ton alias est différent
+      keyPassword System.getenv("FZ_KEY_PWD") ?: (project.findProperty("FZ_KEY_PWD") ?: "")
+    }
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      shrinkResources false
+      signingConfig signingConfigs.release
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+
+  packagingOptions {
+    resources {
+      excludes += ['META-INF/DEPENDENCIES','META-INF/LICENSE*','META-INF/NOTICE*']
+    }
+  }
+}
+
+dependencies {
+  implementation 'com.google.android.material:material:1.12.0'
+  implementation project(':capacitor-android')
+}
