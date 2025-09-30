@@ -2,20 +2,16 @@
 # Python / backend
 ############################
 1_Code_Source_Actif/**/backend/.venv/
-1_Code_Source_Actif/**/backend/**/__pycache__/
-1_Code_Source_Actif/**/backend/**/.pytest_cache/
-1_Code_Source_Actif/**/backend/**/.mypy_cache/
-1_Code_Source_Actif/**/backend/.env
-1_Code_Source_Actif/**/backend/.env.*
+1_Code_Source_Actif/**/backend/__pycache__/
+1_Code_Source_Actif/**/backend/.pytest_cache/
+1_Code_Source_Actif/**/backend/.mypy_cache/
 
 ############################
-# Node / frontend (Vite)
+# Node / frontend
 ############################
 1_Code_Source_Actif/**/frontend/node_modules/
 1_Code_Source_Actif/**/frontend/dist/
 1_Code_Source_Actif/**/frontend/.vite/
-1_Code_Source_Actif/**/frontend/.env
-1_Code_Source_Actif/**/frontend/.env.*
 
 ############################
 # Android (builds & caches)
@@ -23,29 +19,29 @@
 1_Code_Source_Actif/**/frontend/android/.gradle/
 1_Code_Source_Actif/**/frontend/android/.idea/
 1_Code_Source_Actif/**/frontend/android/local.properties
-1_Code_Source_Actif/**/frontend/android/build/
+1_Code_Source_Actif/**/frontend/android/**/build/
 1_Code_Source_Actif/**/frontend/android/**/.cxx/
-1_Code_Source_Actif/**/frontend/android/**/out/
 *.iml
 
+############################
 # APK/AAB, archives, rendus
+############################
 *.apk
 *.aab
 1_Code_Source_Actif/**/FamilyZen_Entreprise/**
 
 ############################
-# IDE / Outils
+# IDE
 ############################
-# (au cas où Android Studio/IntelliJ recrée à la racine)
-.idea/
-.vscode/
-.fleet/
+**/.idea/
+**/*.iml
+**/.vscode/
+**/.fleet/
 
 ############################
-# Secrets / clés
+# Secrets
 ############################
-*.env
-**/.env
+**/.env/
 **/.env.*
 *.keystore
 *.jks
@@ -64,3 +60,8 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+############################
+# Notre dossier d’archives projet
+############################
+6_Archives/
